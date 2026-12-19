@@ -1,0 +1,263 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histoires | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b0b16;
+      color: #f5f3ff;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 6%;
+      background: #121225;
+      border-bottom: 1px solid #292444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: white; }
+    main { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    h1 { font-size: 32px; margin-bottom: 10px; }
+    .intro { color: #aaa6c5; margin-bottom: 28px; line-height: 1.6; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .panel {
+      background: #151528;
+      border: 1px solid #30294d;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h2 { font-size: 20px; margin-bottom: 20px; color: #c4b5fd; }
+    label { display: block; margin: 15px 0 8px; color: #ddd6fe; font-size: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #393354;
+      background: #0d0d1b;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: #8b5cf6; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    button:hover { opacity: .9; }
+    .story-card {
+      background: #101020;
+      border: 1px solid #332b50;
+      padding: 17px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .story-card h3 { margin-bottom: 9px; color: #c4b5fd; }
+    .story-card p { color: #b7b2cc; line-height: 1.5; font-size: 14px; margin: 6px 0; }
+    .delete {
+      background: #7f1d3d;
+      padding: 9px 13px;
+      margin-top: 10px;
+    }
+    .empty { color: #9993b5; line-height: 1.6; }
+    .message { margin-top: 14px; color: #a7f3d0; font-size: 14px; }
+    @media (max-width: 750px) {
+      .layout { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AnimeVerse</div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="studio.html">Studio</a>
+    <a href="characters.html">Personnages</a>
+    <a href="worlds.html">Univers</a>
+    <a href="episodes.html">Épisodes</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Histoires et scénarios</h1>
+  <p class="intro">
+    Construis les histoires de tes animes. Organise les intrigues,
+    les conflits et les grandes étapes de chaque aventure.
+  </p>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Créer une histoire</h2>
+
+      <form id="storyForm">
+        <label for="project">Projet associé</label>
+        <select id="project">
+          <option value="">Choisir un projet</option>
+        </select>
+
+        <label for="title">Titre de l'histoire</label>
+        <input id="title" type="text" required placeholder="Ex : Le Royaume oublié">
+
+        <label for="summary">Résumé</label>
+        <textarea id="summary" required placeholder="Présente ton histoire..."></textarea>
+
+        <label for="conflict">Conflit principal</label>
+        <textarea id="conflict" placeholder="Quel problème les héros doivent-ils résoudre ?"></textarea>
+
+        <label for="beginning">Début de l'histoire</label>
+        <textarea id="beginning" placeholder="Comment l'aventure commence-t-elle ?"></textarea>
+
+        <label for="development">Développement</label>
+        <textarea id="development" placeholder="Quels événements font évoluer l'histoire ?"></textarea>
+
+        <label for="ending">Fin prévue</label>
+        <textarea id="ending" placeholder="Comment l'histoire pourrait-elle se terminer ?"></textarea>
+
+        <button type="submit">Enregistrer l'histoire</button>
+        <p id="message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Mes histoires</h2>
+      <div id="storyList">
+        <p class="empty">Chargement des histoires...</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const PROJECTS_KEY = "animeverse_projects";
+  const STORIES_KEY = "animeverse_stories";
+
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function loadProjects() {
+    const select = document.getElementById("project");
+    const projects = readStorage(PROJECTS_KEY);
+
+    projects.forEach(project => {
+      const option = document.createElement("option");
+      option.value = project.id;
+      option.textContent = project.title || "Projet sans titre";
+      select.appendChild(option);
+    });
+  }
+
+  function displayStories() {
+    const list = document.getElementById("storyList");
+    const stories = readStorage(STORIES_KEY);
+
+    list.replaceChildren();
+
+    if (stories.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Aucune histoire enregistrée pour le moment.";
+      list.appendChild(empty);
+      return;
+    }
+
+    stories.forEach(story => {
+      const card = document.createElement("article");
+      card.className = "story-card";
+
+      const title = document.createElement("h3");
+      title.textContent = story.title;
+
+      const project = document.createElement("p");
+      project.textContent = "Projet : " + (story.projectTitle || "Non associé");
+
+      const summary = document.createElement("p");
+      summary.textContent = "Résumé : " + story.summary;
+
+      const conflict = document.createElement("p");
+      conflict.textContent = "Conflit : " + (story.conflict || "Non défini");
+
+      const remove = document.createElement("button");
+      remove.className = "delete";
+      remove.textContent = "Supprimer";
+      remove.addEventListener("click", () => deleteStory(story.id));
+
+      card.append(title, project, summary, conflict, remove);
+      list.appendChild(card);
+    });
+  }
+
+  function deleteStory(id) {
+    const stories = readStorage(STORIES_KEY)
+      .filter(story => story.id !== id);
+
+    localStorage.setItem(STORIES_KEY, JSON.stringify(stories));
+    displayStories();
+  }
+
+  document.getElementById("storyForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const projects = readStorage(PROJECTS_KEY);
+    const projectId = document.getElementById("project").value;
+    const selectedProject = projects.find(project => project.id === projectId);
+
+    const story = {
+      id: Date.now().toString(),
+      projectId,
+      projectTitle: selectedProject ? selectedProject.title : "",
+      title: document.getElementById("title").value.trim(),
+      summary: document.getElementById("summary").value.trim(),
+      conflict: document.getElementById("conflict").value.trim(),
+      beginning: document.getElementById("beginning").value.trim(),
+      development: document.getElementById("development").value.trim(),
+      ending: document.getElementById("ending").value.trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    if (!story.title || !story.summary) return;
+
+    const stories = readStorage(STORIES_KEY);
+    stories.push(story);
+    localStorage.setItem(STORIES_KEY, JSON.stringify(stories));
+
+    document.getElementById("storyForm").reset();
+    document.getElementById("message").textContent = "Histoire enregistrée avec succès.";
+    displayStories();
+  });
+
+  loadProjects();
+  displayStories();
+</script>
+
+</body>
+</html>
+```
