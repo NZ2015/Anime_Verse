@@ -1,0 +1,258 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperçu de l'anime | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b16;
+      color: #f5f3ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 6%;
+      background: #121225;
+      border-bottom: 1px solid #292444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: white; }
+    main { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    .hero {
+      padding: 45px 30px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #26134b, #17132d, #30104a);
+      border: 1px solid #44316c;
+      margin-bottom: 25px;
+    }
+    .tag {
+      display: inline-block;
+      background: #6d28d9;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 36px; margin-bottom: 12px; }
+    .subtitle { color: #d1c7eb; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .panel {
+      background: #151528;
+      border: 1px solid #30294d;
+      border-radius: 15px;
+      padding: 23px;
+    }
+    h2 { color: #c4b5fd; font-size: 20px; margin-bottom: 16px; }
+    .item {
+      background: #101020;
+      border: 1px solid #332b50;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 11px;
+    }
+    .item h3 { color: #ddd6fe; margin-bottom: 7px; }
+    .item p { color: #aaa6c5; line-height: 1.5; font-size: 14px; }
+    .empty { color: #9993b5; line-height: 1.6; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    button, .action-link {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .secondary { background: #292344; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+      .hero { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AnimeVerse</div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="studio.html">Studio</a>
+    <a href="stories.html">Histoires</a>
+    <a href="episodes.html">Épisodes</a>
+    <a href="publish.html">Publication</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag">APERÇU DU PROJET</span>
+    <h1 id="animeTitle">Mon anime</h1>
+    <p class="subtitle" id="animeDescription">
+      Voici l'aperçu de ton projet AnimeVerse.
+    </p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Univers</h2>
+      <div id="worldList"><p class="empty">Aucun univers associé.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Personnages</h2>
+      <div id="characterList"><p class="empty">Aucun personnage enregistré.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Histoires</h2>
+      <div id="storyList"><p class="empty">Aucune histoire enregistrée.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Épisodes</h2>
+      <div id="episodeList"><p class="empty">Aucun épisode enregistré.</p></div>
+    </section>
+  </div>
+
+  <div class="actions">
+    <a href="studio.html" class="action-link secondary">Retour au studio</a>
+    <a href="publish.html" class="action-link">Préparer la publication</a>
+    <button onclick="window.print()">Imprimer l'aperçu</button>
+  </div>
+</main>
+
+<script>
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function addItem(container, titleText, descriptionText) {
+    const card = document.createElement("article");
+    card.className = "item";
+
+    const title = document.createElement("h3");
+    title.textContent = titleText;
+
+    const description = document.createElement("p");
+    description.textContent = descriptionText;
+
+    card.append(title, description);
+    container.appendChild(card);
+  }
+
+  function showEmpty(container, message) {
+    const paragraph = document.createElement("p");
+    paragraph.className = "empty";
+    paragraph.textContent = message;
+    container.appendChild(paragraph);
+  }
+
+  function loadPreview() {
+    const projects = readStorage("animeverse_projects");
+    const characters = readStorage("animeverse_characters");
+    const worlds = readStorage("animeverse_worlds");
+    const stories = readStorage("animeverse_stories");
+    const episodes = readStorage("animeverse_episodes");
+
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get("id");
+
+    const project = projectId
+      ? projects.find(item => item.id === projectId)
+      : projects[0];
+
+    if (!project) {
+      document.getElementById("animeTitle").textContent = "Aucun projet trouvé";
+      document.getElementById("animeDescription").textContent =
+        "Crée d'abord un anime depuis la page de création.";
+      return;
+    }
+
+    document.getElementById("animeTitle").textContent =
+      project.title || "Anime sans titre";
+
+    document.getElementById("animeDescription").textContent =
+      project.story || "Aucun résumé n'a encore été ajouté.";
+
+    const projectCharacters = characters.filter(item =>
+      !item.projectId || item.projectId === project.id
+    );
+
+    const projectWorlds = worlds.filter(item =>
+      !item.projectId || item.projectId === project.id
+    );
+
+    const projectStories = stories.filter(item =>
+      !item.projectId || item.projectId === project.id
+    );
+
+    const projectEpisodes = episodes.filter(item =>
+      !item.projectId || item.projectId === project.id
+    );
+
+    const characterList = document.getElementById("characterList");
+    const worldList = document.getElementById("worldList");
+    const storyList = document.getElementById("storyList");
+    const episodeList = document.getElementById("episodeList");
+
+    characterList.replaceChildren();
+    worldList.replaceChildren();
+    storyList.replaceChildren();
+    episodeList.replaceChildren();
+
+    projectCharacters.forEach(item =>
+      addItem(characterList, item.name, item.personality || "Personnalité non définie.")
+    );
+
+    projectWorlds.forEach(item =>
+      addItem(worldList, item.name, item.description || "Aucune description.")
+    );
+
+    projectStories.forEach(item =>
+      addItem(storyList, item.title, item.summary || "Aucun résumé.")
+    );
+
+    projectEpisodes
+      .sort((a, b) => Number(a.number) - Number(b.number))
+      .forEach(item =>
+        addItem(
+          episodeList,
+          "Épisode " + item.number + " : " + item.title,
+          item.summary || "Aucun résumé."
+        )
+      );
+
+    if (!projectCharacters.length) showEmpty(characterList, "Aucun personnage enregistré.");
+    if (!projectWorlds.length) showEmpty(worldList, "Aucun univers enregistré.");
+    if (!projectStories.length) showEmpty(storyList, "Aucune histoire enregistrée.");
+    if (!projectEpisodes.length) showEmpty(episodeList, "Aucun épisode enregistré.");
+  }
+
+  loadPreview();
+</script>
+
+</body>
+</html>
+```
