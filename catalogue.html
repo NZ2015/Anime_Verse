@@ -1,0 +1,215 @@
+:::writing{variant="document" id="62841"}
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b16;
+      color: #f5f3ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 6%;
+      background: #121225;
+      border-bottom: 1px solid #292444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: white; }
+    main { max-width: 1150px; margin: 35px auto; padding: 0 20px; }
+    h1 { font-size: 32px; margin-bottom: 10px; }
+    .intro { color: #aaa6c5; line-height: 1.6; margin-bottom: 25px; }
+    .filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+    input, select {
+      padding: 13px;
+      border: 1px solid #393354;
+      border-radius: 9px;
+      background: #151528;
+      color: white;
+      font-size: 14px;
+    }
+    input { flex: 1; min-width: 200px; }
+    select { min-width: 160px; }
+    .catalogue {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .anime-card {
+      background: #151528;
+      border: 1px solid #30294d;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .poster {
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #32145c, #17132d, #4c1d95);
+      color: #ddd6fe;
+      font-size: 38px;
+      font-weight: bold;
+    }
+    .content { padding: 17px; }
+    .content h2 { font-size: 19px; margin-bottom: 8px; color: #c4b5fd; }
+    .content p { color: #aaa6c5; font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+    .genre {
+      display: inline-block;
+      padding: 5px 9px;
+      background: #302052;
+      color: #ddd6fe;
+      border-radius: 15px;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+    .watch {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .empty { color: #9993b5; line-height: 1.6; grid-column: 1 / -1; }
+    @media (max-width: 600px) {
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AnimeVerse</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="create.html">Créer un anime</a>
+    <a href="library.html">Ma bibliothèque</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Catalogue des animes</h1>
+  <p class="intro">
+    Découvre les animes créés et publiés sur AnimeVerse.
+    Recherche une œuvre ou explore les différents genres.
+  </p>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="Rechercher un anime...">
+    <select id="genre">
+      <option value="">Tous les genres</option>
+      <option value="Action">Action</option>
+      <option value="Aventure">Aventure</option>
+      <option value="Fantastique">Fantastique</option>
+      <option value="Romance">Romance</option>
+      <option value="Comédie">Comédie</option>
+      <option value="Science-fiction">Science-fiction</option>
+      <option value="Drame">Drame</option>
+    </select>
+  </div>
+
+  <section id="catalogue" class="catalogue">
+    <p class="empty">Chargement du catalogue...</p>
+  </section>
+</main>
+
+<script>
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function displayCatalogue() {
+    const catalogue = document.getElementById("catalogue");
+    const search = document.getElementById("search").value.toLowerCase();
+    const genre = document.getElementById("genre").value;
+
+    const projects = readStorage("animeverse_projects");
+
+    const published = projects.filter(project => project.published === true);
+
+    const results = published.filter(project => {
+      const title = (project.title || "").toLowerCase();
+      const projectGenre = project.genre || "";
+
+      return title.includes(search) &&
+        (!genre || projectGenre === genre);
+    });
+
+    catalogue.replaceChildren();
+
+    if (results.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Aucun anime publié ne correspond à ta recherche.";
+      catalogue.appendChild(empty);
+      return;
+    }
+
+    results.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "anime-card";
+
+      const poster = document.createElement("div");
+      poster.className = "poster";
+      poster.textContent = "AV";
+
+      const content = document.createElement("div");
+      content.className = "content";
+
+      const title = document.createElement("h2");
+      title.textContent = project.title || "Anime sans titre";
+
+      const genreText = document.createElement("span");
+      genreText.className = "genre";
+      genreText.textContent = project.genre || "Genre non défini";
+
+      const description = document.createElement("p");
+      description.textContent = project.story || "Aucune description disponible.";
+
+      const link = document.createElement("a");
+      link.className = "watch";
+      link.href = "anime.html?id=" + encodeURIComponent(project.id);
+      link.textContent = "Voir l'anime";
+
+      content.append(title, genreText, description, link);
+      card.append(poster, content);
+      catalogue.appendChild(card);
+    });
+  }
+
+  document.getElementById("search").addEventListener("input", displayCatalogue);
+  document.getElementById("genre").addEventListener("change", displayCatalogue);
+
+  displayCatalogue();
+</script>
+
+</body>
+</html>
+```
+:::
