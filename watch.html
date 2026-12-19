@@ -1,0 +1,187 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur Anime | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090912;
+      color: #f5f3ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 20px 6%;
+      background: #121225;
+      border-bottom: 1px solid #292444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: white; }
+    main { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    h1 { font-size: 28px; margin-bottom: 10px; }
+    .subtitle { color: #aaa6c5; margin-bottom: 22px; line-height: 1.6; }
+    .player {
+      width: 100%;
+      background: #000;
+      border: 1px solid #44316c;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: black;
+    }
+    .placeholder {
+      text-align: center;
+      padding: 25px;
+      color: #c4b5fd;
+    }
+    .placeholder p { color: #aaa6c5; margin-top: 10px; line-height: 1.6; }
+    .panel {
+      margin-top: 22px;
+      padding: 22px;
+      background: #151528;
+      border: 1px solid #30294d;
+      border-radius: 14px;
+    }
+    h2 { color: #c4b5fd; margin-bottom: 12px; font-size: 20px; }
+    .panel p { color: #aaa6c5; line-height: 1.7; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .actions a {
+      display: inline-block;
+      padding: 11px 15px;
+      background: #302052;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+    }
+    .actions a:hover { background: #6d28d9; }
+    .notice { color: #fbbf24; margin-top: 12px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AnimeVerse</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="library.html">Bibliothèque</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<main>
+  <h1 id="episodeTitle">Chargement de l'épisode...</h1>
+  <p class="subtitle" id="animeTitle">AnimeVerse Player</p>
+
+  <section class="player">
+    <video id="videoPlayer" controls playsinline preload="metadata" hidden>
+      Ton navigateur ne prend pas en charge la lecture vidéo.
+    </video>
+
+    <div class="placeholder" id="placeholder">
+      <div style="font-size:48px;">▶</div>
+      <h2>Lecteur AnimeVerse</h2>
+      <p>La vidéo de cet épisode apparaîtra ici lorsqu'un fichier vidéo autorisé sera associé à l'épisode.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Résumé de l'épisode</h2>
+    <p id="episodeSummary">Aucun résumé disponible.</p>
+    <p class="notice" id="playerNotice">
+      Aucun fichier vidéo n'est encore associé à cet épisode.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Scénario</h2>
+    <p id="episodeScenario">Aucun scénario disponible.</p>
+    <div class="actions">
+      <a href="catalogue.html">Retour au catalogue</a>
+      <a id="animeLink" href="catalogue.html">Voir la fiche de l'anime</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function loadEpisode() {
+    const params = new URLSearchParams(window.location.search);
+    const episodeId = params.get("id");
+
+    const episodes = readStorage("animeverse_episodes");
+    const episode = episodes.find(item => item.id === episodeId);
+
+    if (!episode) {
+      document.getElementById("episodeTitle").textContent =
+        "Épisode introuvable";
+      document.getElementById("animeTitle").textContent =
+        "Vérifie le lien de lecture.";
+      return;
+    }
+
+    document.getElementById("episodeTitle").textContent =
+      "Épisode " + episode.number + " : " + episode.title;
+
+    document.getElementById("episodeSummary").textContent =
+      episode.summary || "Aucun résumé disponible.";
+
+    document.getElementById("episodeScenario").textContent =
+      episode.scenario || "Aucun scénario disponible.";
+
+    const projects = readStorage("animeverse_projects");
+    const anime = projects.find(item => item.id === episode.projectId);
+
+    document.getElementById("animeTitle").textContent =
+      anime ? anime.title : (episode.projectTitle || "Anime non identifié");
+
+    if (anime) {
+      document.getElementById("animeLink").href =
+        "anime.html?id=" + encodeURIComponent(anime.id);
+    }
+
+    // Une URL vidéo pourra être ajoutée à l'épisode ultérieurement.
+    const videoUrl = episode.videoUrl || "";
+    const video = document.getElementById("videoPlayer");
+
+    if (videoUrl) {
+      video.src = videoUrl;
+      video.hidden = false;
+      document.getElementById("placeholder").hidden = true;
+      document.getElementById("playerNotice").textContent =
+        "Vidéo associée à cet épisode.";
+    }
+  }
+
+  loadEpisode();
+</script>
+
+</body>
+</html>
+```
