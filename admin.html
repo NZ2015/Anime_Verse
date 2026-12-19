@@ -1,0 +1,163 @@
+:::writing{variant="document" id="93618"}
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #100d1c;
+      color: white;
+    }
+    header {
+      padding: 20px 7%;
+      background: #19132b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    a { color: #c4a5ff; text-decoration: none; }
+    main { max-width: 1100px; margin: 35px auto; padding: 20px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin: 25px 0;
+    }
+    .stat, .card {
+      background: #1d1730;
+      border: 1px solid #392b57;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 30px;
+      color: #c4a5ff;
+      margin-bottom: 8px;
+    }
+    .stat span { color: #b7accb; }
+    .card { margin-bottom: 20px; }
+    .card p { color: #b7accb; line-height: 1.6; }
+    button {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .notice {
+      background: #382b19;
+      border: 1px solid #84622d;
+      padding: 15px;
+      border-radius: 10px;
+      color: #f5d69a;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>AnimeVerse — Administration</strong>
+  <nav>
+    <a href="dashboard.html">Tableau de bord</a> |
+    <a href="index.html">Accueil</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Centre d'administration</h1>
+  <p>Vue générale des données enregistrées dans ce navigateur.</p>
+
+  <div class="notice">
+    Cette page est une démonstration locale. Elle ne possède pas encore
+    de connexion administrateur sécurisée et ne permet pas de gérer
+    les données des autres utilisateurs.
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <strong id="projectsCount">0</strong>
+      <span>Projets créés</span>
+    </div>
+    <div class="stat">
+      <strong id="charactersCount">0</strong>
+      <span>Personnages</span>
+    </div>
+    <div class="stat">
+      <strong id="worldsCount">0</strong>
+      <span>Univers</span>
+    </div>
+    <div class="stat">
+      <strong id="episodesCount">0</strong>
+      <span>Épisodes</span>
+    </div>
+    <div class="stat">
+      <strong id="publishedCount">0</strong>
+      <span>Projets publiés</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Gestion des créations</h2>
+    <p>Consulte les projets enregistrés dans ce navigateur.</p>
+    <a href="library.html"><button type="button">Ouvrir la bibliothèque</button></a>
+  </section>
+
+  <section class="card">
+    <h2>Gestion du catalogue</h2>
+    <p>Consulte les projets rendus publics dans cette version locale.</p>
+    <a href="catalogue.html"><button type="button">Ouvrir le catalogue</button></a>
+  </section>
+
+  <section class="card">
+    <h2>Actualiser les statistiques</h2>
+    <p>Recharge les chiffres à partir des données locales.</p>
+    <button id="refresh">Actualiser</button>
+  </section>
+</main>
+
+<script>
+  function readList(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function updateStats() {
+    const projects = readList("animeverse_projects");
+    const characters = readList("animeverse_characters");
+    const worlds = readList("animeverse_worlds");
+    const episodes = readList("animeverse_episodes");
+
+    document.getElementById("projectsCount").textContent = projects.length;
+    document.getElementById("charactersCount").textContent = characters.length;
+    document.getElementById("worldsCount").textContent = worlds.length;
+    document.getElementById("episodesCount").textContent = episodes.length;
+
+    document.getElementById("publishedCount").textContent =
+      projects.filter(project => project.published === true).length;
+  }
+
+  document.getElementById("refresh").addEventListener("click", updateStats);
+
+  updateStats();
+</script>
+
+</body>
+</html>
+```
+:::
