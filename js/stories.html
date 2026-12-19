@@ -1,0 +1,128 @@
+:::writing{variant="document" id="41962"}
+```javascript
+"use strict";
+
+/* =================================
+   ANIMEVERSE - GESTION DES HISTOIRES
+================================= */
+
+const StoryManager = {
+  storageKey: "animeverse_stories",
+
+  getAll() {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem(this.storageKey) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  },
+
+  saveAll(stories) {
+    localStorage.setItem(
+      this.storageKey,
+      JSON.stringify(stories)
+    );
+  },
+
+  create(data) {
+    if (!data || !data.title || !data.title.trim()) {
+      throw new Error("Le titre de l'histoire est obligatoire.");
+    }
+
+    const stories = this.getAll();
+
+    const story = {
+      id: crypto.randomUUID
+        ? crypto.randomUUID()
+        : Date.now().toString(),
+
+      projectId: data.projectId || null,
+      title: data.title.trim(),
+      summary: data.summary || "",
+      beginning: data.beginning || "",
+      development: data.development || "",
+      conflict: data.conflict || "",
+      ending: data.ending || "",
+      genre: data.genre || "",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    stories.push(story);
+    this.saveAll(stories);
+
+    return story;
+  },
+
+  getById(id) {
+    return this.getAll().find(
+      story => story.id === id
+    ) || null;
+  },
+
+  getByProject(projectId) {
+    return this.getAll().filter(
+      story => story.projectId === projectId
+    );
+  },
+
+  update(id, changes) {
+    const stories = this.getAll();
+
+    const index = stories.findIndex(
+      story => story.id === id
+    );
+
+    if (index === -1) {
+      throw new Error("Histoire introuvable.");
+    }
+
+    stories[index] = {
+      ...stories[index],
+      ...changes,
+      id: stories[index].id,
+      updatedAt: new Date().toISOString()
+    };
+
+    this.saveAll(stories);
+
+    return stories[index];
+  },
+
+  delete(id) {
+    const stories = this.getAll();
+
+    const updated = stories.filter(
+      story => story.id !== id
+    );
+
+    if (updated.length === stories.length) {
+      return false;
+    }
+
+    this.saveAll(updated);
+    return true;
+  },
+
+  search(query) {
+    const normalized = query.toLowerCase().trim();
+
+    if (!normalized) {
+      return this.getAll();
+    }
+
+    return this.getAll().filter(story =>
+      story.title.toLowerCase().includes(normalized) ||
+      story.summary.toLowerCase().includes(normalized) ||
+      story.genre.toLowerCase().includes(normalized)
+    );
+  }
+};
+
+window.StoryManager = StoryManager;
+```
+:::
