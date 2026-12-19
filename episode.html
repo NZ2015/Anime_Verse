@@ -1,0 +1,269 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Épisodes | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b0b16;
+      color: #f5f3ff;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 6%;
+      background: #121225;
+      border-bottom: 1px solid #292444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: white; }
+    main { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    h1 { font-size: 32px; margin-bottom: 10px; }
+    .intro { color: #aaa6c5; line-height: 1.6; margin-bottom: 28px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .panel {
+      background: #151528;
+      border: 1px solid #30294d;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h2 { font-size: 20px; margin-bottom: 20px; color: #c4b5fd; }
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      color: #ddd6fe;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #393354;
+      background: #0d0d1b;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: #8b5cf6; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    button:hover { opacity: .9; }
+    .episode-card {
+      background: #101020;
+      border: 1px solid #332b50;
+      padding: 17px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .episode-card h3 { color: #c4b5fd; margin-bottom: 9px; }
+    .episode-card p {
+      color: #b7b2cc;
+      line-height: 1.5;
+      font-size: 14px;
+      margin: 6px 0;
+      overflow-wrap: anywhere;
+    }
+    .delete { background: #7f1d3d; padding: 9px 13px; }
+    .empty { color: #9993b5; line-height: 1.6; }
+    .message { margin-top: 14px; color: #a7f3d0; font-size: 14px; }
+    @media (max-width: 750px) {
+      .layout { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AnimeVerse</div>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="studio.html">Studio</a>
+    <a href="stories.html">Histoires</a>
+    <a href="characters.html">Personnages</a>
+    <a href="preview.html">Aperçu</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Gestion des épisodes</h1>
+  <p class="intro">
+    Organise les épisodes de tes animes. Définis leur numéro,
+    leur titre, leur résumé et le scénario de chaque épisode.
+  </p>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Créer un épisode</h2>
+
+      <form id="episodeForm">
+        <label for="project">Anime associé</label>
+        <select id="project">
+          <option value="">Choisir un anime</option>
+        </select>
+
+        <label for="number">Numéro de l'épisode</label>
+        <input id="number" type="number" min="1" required placeholder="Ex : 1">
+
+        <label for="title">Titre de l'épisode</label>
+        <input id="title" type="text" required placeholder="Ex : Le commencement">
+
+        <label for="duration">Durée prévue (minutes)</label>
+        <input id="duration" type="number" min="1" placeholder="Ex : 24">
+
+        <label for="summary">Résumé</label>
+        <textarea id="summary" required placeholder="Présente les événements de l'épisode..."></textarea>
+
+        <label for="scenario">Scénario détaillé</label>
+        <textarea id="scenario" placeholder="Décris les scènes et les dialogues..."></textarea>
+
+        <button type="submit">Enregistrer l'épisode</button>
+        <p id="message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Mes épisodes</h2>
+      <div id="episodeList">
+        <p class="empty">Chargement des épisodes...</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const PROJECTS_KEY = "animeverse_projects";
+  const EPISODES_KEY = "animeverse_episodes";
+
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function loadProjects() {
+    const select = document.getElementById("project");
+    const projects = readStorage(PROJECTS_KEY);
+
+    projects.forEach(project => {
+      const option = document.createElement("option");
+      option.value = project.id;
+      option.textContent = project.title || "Anime sans titre";
+      select.appendChild(option);
+    });
+  }
+
+  function displayEpisodes() {
+    const list = document.getElementById("episodeList");
+    const episodes = readStorage(EPISODES_KEY);
+
+    list.replaceChildren();
+
+    if (episodes.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Aucun épisode enregistré pour le moment.";
+      list.appendChild(empty);
+      return;
+    }
+
+    episodes.forEach(episode => {
+      const card = document.createElement("article");
+      card.className = "episode-card";
+
+      const title = document.createElement("h3");
+      title.textContent = "Épisode " + episode.number + " : " + episode.title;
+
+      const project = document.createElement("p");
+      project.textContent = "Anime : " + (episode.projectTitle || "Non associé");
+
+      const duration = document.createElement("p");
+      duration.textContent = "Durée : " +
+        (episode.duration ? episode.duration + " minutes" : "Non définie");
+
+      const summary = document.createElement("p");
+      summary.textContent = "Résumé : " + episode.summary;
+
+      const remove = document.createElement("button");
+      remove.className = "delete";
+      remove.textContent = "Supprimer";
+      remove.addEventListener("click", () => deleteEpisode(episode.id));
+
+      card.append(title, project, duration, summary, remove);
+      list.appendChild(card);
+    });
+  }
+
+  function deleteEpisode(id) {
+    const episodes = readStorage(EPISODES_KEY)
+      .filter(episode => episode.id !== id);
+
+    localStorage.setItem(EPISODES_KEY, JSON.stringify(episodes));
+    displayEpisodes();
+  }
+
+  document.getElementById("episodeForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const projects = readStorage(PROJECTS_KEY);
+    const projectId = document.getElementById("project").value;
+    const selectedProject = projects.find(project => project.id === projectId);
+
+    const episode = {
+      id: Date.now().toString(),
+      projectId,
+      projectTitle: selectedProject ? selectedProject.title : "",
+      number: Number(document.getElementById("number").value),
+      title: document.getElementById("title").value.trim(),
+      duration: Number(document.getElementById("duration").value) || null,
+      summary: document.getElementById("summary").value.trim(),
+      scenario: document.getElementById("scenario").value.trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    if (!episode.number || !episode.title || !episode.summary) return;
+
+    const episodes = readStorage(EPISODES_KEY);
+    episodes.push(episode);
+    localStorage.setItem(EPISODES_KEY, JSON.stringify(episodes));
+
+    document.getElementById("episodeForm").reset();
+    document.getElementById("message").textContent =
+      "Épisode enregistré avec succès.";
+
+    displayEpisodes();
+  });
+
+  loadProjects();
+  displayEpisodes();
+</script>
+
+</body>
+</html>
+```
