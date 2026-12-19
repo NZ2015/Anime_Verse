@@ -1,0 +1,324 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Univers — AnimeVerse</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100e19;
+            color: white;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 5%;
+            background: #191526;
+            border-bottom: 1px solid #342b45;
+        }
+
+        .logo { font-size: 23px; font-weight: bold; }
+        .logo span { color: #a78bfa; }
+
+        main {
+            width: 92%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .intro { margin-bottom: 30px; }
+        .intro p { color: #a78bfa; margin-bottom: 12px; }
+        .intro h1 { font-size: 32px; margin-bottom: 12px; }
+        .intro .description { color: #aaa3ba; line-height: 1.6; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card, .worlds-card {
+            padding: 25px;
+            background: #191526;
+            border: 1px solid #342b45;
+            border-radius: 15px;
+        }
+
+        h2 { margin-bottom: 22px; font-size: 20px; }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #100e19;
+            border: 1px solid #413853;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea { min-height: 110px; resize: vertical; }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #a78bfa;
+        }
+
+        button {
+            padding: 13px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #7c3aed;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn { width: 100%; margin-top: 22px; }
+
+        .world-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .world {
+            overflow: hidden;
+            border-radius: 12px;
+            background: #211b30;
+            border: 1px solid #39304d;
+        }
+
+        .world-art {
+            height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #53378b, #161323);
+            font-size: 40px;
+        }
+
+        .world-content { padding: 17px; }
+        .world h3 { margin-bottom: 8px; }
+        .world p {
+            color: #aaa3ba;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .delete-btn {
+            background: #7f293b;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #aaa3ba;
+            padding: 25px;
+            border: 1px dashed #514566;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        #message { color: #b69aff; margin-top: 15px; }
+
+        @media (max-width: 850px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 550px) {
+            .world-list { grid-template-columns: 1fr; }
+            .intro h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">ANIME<span>VERSE</span></a>
+    <a href="studio.html">← Retour au studio</a>
+</header>
+
+<main>
+
+    <section class="intro">
+        <p>✦ CONSTRUCTION DES UNIVERS</p>
+        <h1>Crée ton propre monde.</h1>
+        <p class="description">
+            Imagine les lieux où se dérouleront tes histoires :
+            des royaumes fantastiques aux villes futuristes.
+        </p>
+    </section>
+
+    <section class="layout">
+
+        <div class="form-card">
+            <h2>Nouvel univers</h2>
+
+            <form id="worldForm">
+
+                <label for="name">Nom de l'univers *</label>
+                <input type="text" id="name" required maxlength="100"
+                       placeholder="Exemple : Royaume d'Astralia">
+
+                <label for="type">Type d'univers *</label>
+                <select id="type" required>
+                    <option value="">Choisir un type</option>
+                    <option>Royaume fantastique</option>
+                    <option>Monde futuriste</option>
+                    <option>Ville moderne</option>
+                    <option>Monde magique</option>
+                    <option>Planète extraterrestre</option>
+                    <option>Monde post-apocalyptique</option>
+                    <option>Univers scolaire</option>
+                    <option>Autre</option>
+                </select>
+
+                <label for="era">Époque</label>
+                <input type="text" id="era"
+                       placeholder="Exemple : année 3025">
+
+                <label for="climate">Climat et environnement</label>
+                <input type="text" id="climate"
+                       placeholder="Exemple : montagnes glacées">
+
+                <label for="description">Description de l'univers *</label>
+                <textarea id="description" required maxlength="4000"
+                          placeholder="Décris les paysages, les habitants, les villes et les particularités de ce monde..."></textarea>
+
+                <label for="rules">Règles particulières</label>
+                <textarea id="rules" maxlength="2000"
+                          placeholder="Exemple : la magie est réservée à certaines familles..."></textarea>
+
+                <button type="submit" class="submit-btn">
+                    + Créer cet univers
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+        </div>
+
+        <div class="worlds-card">
+            <h2>Mes univers</h2>
+            <div class="world-list" id="worldList">
+                <div class="empty">
+                    Aucun univers enregistré.
+                    Commence par imaginer ton premier monde !
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+const STORAGE_KEY = "animeverse_worlds";
+let worlds = [];
+
+try {
+    worlds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(worlds)) worlds = [];
+} catch (error) {
+    worlds = [];
+}
+
+const worldList = document.getElementById("worldList");
+
+function saveWorlds() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(worlds));
+}
+
+function renderWorlds() {
+    worldList.innerHTML = "";
+
+    if (worlds.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Aucun univers enregistré. Crée ton premier monde !";
+        worldList.appendChild(empty);
+        return;
+    }
+
+    worlds.forEach(world => {
+        const card = document.createElement("article");
+        card.className = "world";
+
+        const art = document.createElement("div");
+        art.className = "world-art";
+        art.textContent = "◇";
+
+        const content = document.createElement("div");
+        content.className = "world-content";
+
+        const name = document.createElement("h3");
+        name.textContent = world.name;
+
+        const type = document.createElement("p");
+        type.textContent = "Type : " + world.type;
+
+        const description = document.createElement("p");
+        description.textContent = world.description;
+
+        const remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.textContent = "Supprimer";
+
+        remove.addEventListener("click", () => {
+            worlds = worlds.filter(item => item.id !== world.id);
+            saveWorlds();
+            renderWorlds();
+        });
+
+        content.append(name, type, description, remove);
+        card.append(art, content);
+        worldList.appendChild(card);
+    });
+}
+
+document.getElementById("worldForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const world = {
+        id: Date.now(),
+        name: document.getElementById("name").value.trim(),
+        type: document.getElementById("type").value,
+        era: document.getElementById("era").value.trim(),
+        climate: document.getElementById("climate").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        rules: document.getElementById("rules").value.trim()
+    };
+
+    worlds.push(world);
+    saveWorlds();
+    renderWorlds();
+
+    this.reset();
+    document.getElementById("message").textContent =
+        "Univers enregistré avec succès !";
+});
+
+renderWorlds();
+</script>
+
+</body>
+</html>
+```
