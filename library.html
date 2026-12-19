@@ -1,0 +1,196 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma bibliothèque | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #100d1c;
+      color: white;
+    }
+    header {
+      padding: 20px 7%;
+      background: #19132b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    a { color: #c4a5ff; text-decoration: none; }
+    main { max-width: 1100px; margin: 35px auto; padding: 20px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .top a, button {
+      background: #8b5cf6;
+      color: white;
+      padding: 12px 17px;
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .project {
+      background: #1d1730;
+      border: 1px solid #392b57;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .cover {
+      height: 125px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6d28d9, #be185d);
+      display: grid;
+      place-items: center;
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+    .project p { color: #b7accb; line-height: 1.5; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+    .actions a, .actions button {
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    .actions button { background: #b83250; }
+    .empty {
+      background: #1d1730;
+      padding: 35px;
+      text-align: center;
+      border-radius: 14px;
+      color: #b7accb;
+    }
+    .empty a { display: inline-block; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>AnimeVerse</strong>
+  <nav>
+    <a href="dashboard.html">Tableau de bord</a> |
+    <a href="catalogue.html">Catalogue</a> |
+    <a href="profile.html">Mon profil</a>
+  </nav>
+</header>
+
+<main>
+  <div class="top">
+    <div>
+      <h1>Ma bibliothèque</h1>
+      <p>Retrouve et organise tes créations.</p>
+    </div>
+    <a href="create.html">+ Nouveau projet</a>
+  </div>
+
+  <div id="projects" class="projects"></div>
+</main>
+
+<script>
+  const storageKey = "animeverse_projects";
+  const container = document.getElementById("projects");
+
+  function getProjects() {
+    try {
+      const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveProjects(projects) {
+    localStorage.setItem(storageKey, JSON.stringify(projects));
+  }
+
+  function renderProjects() {
+    const projects = getProjects();
+    container.replaceChildren();
+
+    if (projects.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+
+      const message = document.createElement("p");
+      message.textContent = "Ta bibliothèque est encore vide.";
+
+      const link = document.createElement("a");
+      link.href = "create.html";
+      link.textContent = "Créer mon premier anime";
+
+      empty.append(message, link);
+      container.appendChild(empty);
+      return;
+    }
+
+    projects.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "project";
+
+      const cover = document.createElement("div");
+      cover.className = "cover";
+      cover.textContent = "🎬";
+
+      const title = document.createElement("h2");
+      title.textContent = project.title || "Projet sans titre";
+
+      const genre = document.createElement("p");
+      genre.textContent = "Genre : " + (project.genre || "Non défini");
+
+      const status = document.createElement("p");
+      status.textContent = project.published
+        ? "Statut : publié"
+        : "Statut : en préparation";
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const open = document.createElement("a");
+      open.href = "studio.html?id=" + encodeURIComponent(project.id);
+      open.textContent = "Ouvrir";
+
+      const preview = document.createElement("a");
+      preview.href = "preview.html?id=" + encodeURIComponent(project.id);
+      preview.textContent = "Aperçu";
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Supprimer";
+      remove.addEventListener("click", () => deleteProject(project.id));
+
+      actions.append(open, preview, remove);
+      card.append(cover, title, genre, status, actions);
+      container.appendChild(card);
+    });
+  }
+
+  function deleteProject(id) {
+    if (!confirm("Veux-tu vraiment supprimer ce projet ?")) return;
+
+    const projects = getProjects().filter(project => project.id !== id);
+    saveProjects(projects);
+    renderProjects();
+  }
+
+  renderProjects();
+</script>
+
+</body>
+</html>
+```
