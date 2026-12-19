@@ -1,0 +1,179 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #100d1c;
+      color: white;
+    }
+    header {
+      padding: 20px 7%;
+      background: #19132b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    a { color: #c4a5ff; text-decoration: none; }
+    main { max-width: 850px; margin: 35px auto; padding: 20px; }
+    .card {
+      background: #1d1730;
+      border: 1px solid #392b57;
+      border-radius: 14px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid #392b57;
+    }
+    .setting:last-child { border-bottom: 0; }
+    .setting p { color: #b7accb; margin: 6px 0 0; font-size: 13px; }
+    select, button {
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #493967;
+      background: #100d1c;
+      color: white;
+    }
+    button {
+      background: #8b5cf6;
+      border: 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button.danger { background: #b83250; }
+    #message { color: #86efac; margin-top: 12px; }
+    @media (max-width: 600px) {
+      .setting { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>AnimeVerse</strong>
+  <nav>
+    <a href="dashboard.html">Tableau de bord</a> |
+    <a href="profile.html">Mon profil</a> |
+    <a href="library.html">Bibliothèque</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Paramètres</h1>
+  <p>Configure ton expérience AnimeVerse.</p>
+
+  <section class="card">
+    <h2>Préférences générales</h2>
+
+    <div class="setting">
+      <div>
+        <strong>Langue</strong>
+        <p>Choisis la langue de ton interface.</p>
+      </div>
+      <select id="language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>Animations de l'interface</strong>
+        <p>Activer ou désactiver les effets visuels.</p>
+      </div>
+      <select id="animations">
+        <option value="on">Activées</option>
+        <option value="off">Désactivées</option>
+      </select>
+    </div>
+
+    <button id="saveSettings">Enregistrer les préférences</button>
+    <p id="message" aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>Gestion des données locales</h2>
+    <p>Les projets de cette version de démonstration sont enregistrés dans le navigateur.</p>
+    <button class="danger" id="clearData">Effacer toutes mes données locales</button>
+    <p>Attention : cette action est définitive pour les données stockées sur ce navigateur.</p>
+  </section>
+
+  <section class="card">
+    <h2>À propos</h2>
+    <p><strong>AnimeVerse</strong></p>
+    <p>Plateforme de création, de découverte et de visionnage d'animes.</p>
+    <p>Version : 1.0 - Prototype</p>
+  </section>
+</main>
+
+<script>
+  const settingsKey = "animeverse_settings";
+
+  function loadSettings() {
+    let settings = {};
+
+    try {
+      settings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+    } catch {
+      settings = {};
+    }
+
+    document.getElementById("language").value = settings.language || "fr";
+    document.getElementById("animations").value = settings.animations || "on";
+  }
+
+  document.getElementById("saveSettings").addEventListener("click", () => {
+    const settings = {
+      language: document.getElementById("language").value,
+      animations: document.getElementById("animations").value
+    };
+
+    localStorage.setItem(settingsKey, JSON.stringify(settings));
+
+    document.getElementById("message").textContent =
+      "Préférences enregistrées sur cet appareil.";
+  });
+
+  document.getElementById("clearData").addEventListener("click", () => {
+    const confirmation = confirm(
+      "Attention : toutes les données AnimeVerse enregistrées sur ce navigateur seront effacées. Continuer ?"
+    );
+
+    if (!confirmation) return;
+
+    const keys = [
+      "animeverse_projects",
+      "animeverse_characters",
+      "animeverse_worlds",
+      "animeverse_stories",
+      "animeverse_episodes",
+      "animeverse_profile",
+      "animeverse_settings"
+    ];
+
+    keys.forEach(key => localStorage.removeItem(key));
+
+    alert("Les données locales AnimeVerse ont été effacées.");
+    window.location.href = "index.html";
+  });
+
+  loadSettings();
+</script>
+
+</body>
+</html>
+```
