@@ -1,0 +1,239 @@
+:::writing{variant="document" id="58317"}
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche Anime | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0b16;
+      color: #f5f3ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 6%;
+      background: #121225;
+      border-bottom: 1px solid #292444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: white; }
+    main { max-width: 1050px; margin: 35px auto; padding: 0 20px; }
+    .hero {
+      padding: 40px 30px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #26134b, #17132d, #30104a);
+      border: 1px solid #44316c;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-block;
+      background: #6d28d9;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+    h1 { font-size: 36px; margin-bottom: 12px; }
+    .description { color: #d1c7eb; line-height: 1.7; }
+    .panel {
+      background: #151528;
+      border: 1px solid #30294d;
+      border-radius: 15px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+    h2 { color: #c4b5fd; font-size: 21px; margin-bottom: 16px; }
+    .item {
+      background: #101020;
+      border: 1px solid #332b50;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .item h3 { color: #ddd6fe; margin-bottom: 8px; }
+    .item p { color: #aaa6c5; line-height: 1.6; font-size: 14px; }
+    .watch {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 15px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .empty { color: #9993b5; line-height: 1.6; }
+    @media (max-width: 650px) {
+      h1 { font-size: 28px; }
+      .hero { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AnimeVerse</div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="library.html">Bibliothèque</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag" id="status">FICHE ANIME</span>
+    <h1 id="animeTitle">Chargement...</h1>
+    <p class="description" id="animeDescription"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Informations</h2>
+    <div id="animeInfo"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Personnages</h2>
+    <div id="characterList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Histoire</h2>
+    <div id="storyList"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Épisodes disponibles</h2>
+    <div id="episodeList"></div>
+  </section>
+</main>
+
+<script>
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function addItem(container, titleText, descriptionText, linkUrl) {
+    const card = document.createElement("article");
+    card.className = "item";
+
+    const title = document.createElement("h3");
+    title.textContent = titleText;
+
+    const description = document.createElement("p");
+    description.textContent = descriptionText;
+
+    card.append(title, description);
+
+    if (linkUrl) {
+      const link = document.createElement("a");
+      link.className = "watch";
+      link.href = linkUrl;
+      link.textContent = "Regarder";
+      card.appendChild(link);
+    }
+
+    container.appendChild(card);
+  }
+
+  function showEmpty(container, message) {
+    const paragraph = document.createElement("p");
+    paragraph.className = "empty";
+    paragraph.textContent = message;
+    container.appendChild(paragraph);
+  }
+
+  function loadAnime() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    const projects = readStorage("animeverse_projects");
+    const anime = projects.find(project => project.id === id);
+
+    const title = document.getElementById("animeTitle");
+    const description = document.getElementById("animeDescription");
+
+    if (!anime || anime.published !== true) {
+      title.textContent = "Anime indisponible";
+      description.textContent =
+        "Cet anime n'existe pas ou n'a pas encore été publié.";
+      return;
+    }
+
+    title.textContent = anime.title || "Anime sans titre";
+    description.textContent = anime.story || "Aucune description disponible.";
+
+    const info = document.getElementById("animeInfo");
+    const characters = document.getElementById("characterList");
+    const stories = document.getElementById("storyList");
+    const episodes = document.getElementById("episodeList");
+
+    addItem(info, "Genre", anime.genre || "Non défini");
+    addItem(info, "Style graphique", anime.style || "Non défini");
+    addItem(info, "Nombre d'épisodes prévu",
+      anime.episodes ? String(anime.episodes) : "Non défini");
+
+    const projectCharacters = readStorage("animeverse_characters")
+      .filter(item => item.projectId === anime.id);
+
+    const projectStories = readStorage("animeverse_stories")
+      .filter(item => item.projectId === anime.id);
+
+    const projectEpisodes = readStorage("animeverse_episodes")
+      .filter(item => item.projectId === anime.id)
+      .sort((a, b) => Number(a.number) - Number(b.number));
+
+    if (projectCharacters.length) {
+      projectCharacters.forEach(item =>
+        addItem(characters, item.name, item.personality || "Personnalité non définie.")
+      );
+    } else {
+      showEmpty(characters, "Aucun personnage disponible.");
+    }
+
+    if (projectStories.length) {
+      projectStories.forEach(item =>
+        addItem(stories, item.title, item.summary || "Aucun résumé.")
+      );
+    } else {
+      showEmpty(stories, "Aucune histoire disponible.");
+    }
+
+    if (projectEpisodes.length) {
+      projectEpisodes.forEach(item =>
+        addItem(
+          episodes,
+          "Épisode " + item.number + " : " + item.title,
+          item.summary || "Résumé non disponible.",
+          "watch.html?id=" + encodeURIComponent(item.id)
+        )
+      );
+    } else {
+      showEmpty(episodes, "Aucun épisode disponible.");
+    }
+  }
+
+  loadAnime();
+</script>
+
+</body>
+</html>
+```
+:::
