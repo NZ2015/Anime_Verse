@@ -1,0 +1,195 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon profil | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #100d1c;
+      color: #fff;
+    }
+    header {
+      padding: 20px 7%;
+      background: #19132b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    header a { color: #c4a5ff; text-decoration: none; }
+    main { max-width: 850px; margin: 40px auto; padding: 20px; }
+    .card {
+      background: #1d1730;
+      border: 1px solid #392b57;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 35px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    label { display: block; margin: 15px 0 7px; color: #cbbbe9; }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      border: 1px solid #493967;
+      background: #100d1c;
+      color: white;
+      font-size: 15px;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    button {
+      margin-top: 18px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 9px;
+      background: #8b5cf6;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #7442df; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+    .stat {
+      background: #100d1c;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 27px; color: #c4a5ff; }
+    .stat span { color: #aaa0bd; font-size: 13px; }
+    .message { color: #86efac; margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>AnimeVerse</strong>
+  <nav>
+    <a href="dashboard.html">Tableau de bord</a> |
+    <a href="library.html">Ma bibliothèque</a> |
+    <a href="settings.html">Paramètres</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Mon profil</h1>
+  <p>Personnalise ton espace de créateur AnimeVerse.</p>
+
+  <section class="card">
+    <div class="avatar" id="avatar">A</div>
+
+    <form id="profileForm">
+      <label for="displayName">Nom d'affichage</label>
+      <input id="displayName" maxlength="40" required>
+
+      <label for="bio">Ma biographie</label>
+      <textarea id="bio" maxlength="300"
+        placeholder="Présente-toi en quelques mots..."></textarea>
+
+      <button type="submit">Enregistrer mon profil</button>
+      <p class="message" id="message" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Mes statistiques</h2>
+    <div class="stats">
+      <div class="stat">
+        <strong id="projectsCount">0</strong>
+        <span>Projets</span>
+      </div>
+      <div class="stat">
+        <strong id="charactersCount">0</strong>
+        <span>Personnages</span>
+      </div>
+      <div class="stat">
+        <strong id="episodesCount">0</strong>
+        <span>Épisodes</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const profileKey = "animeverse_profile";
+
+  function readList(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function loadProfile() {
+    let profile = {};
+
+    try {
+      profile = JSON.parse(localStorage.getItem(profileKey) || "{}");
+    } catch {
+      profile = {};
+    }
+
+    const name = profile.displayName || "Créateur AnimeVerse";
+
+    document.getElementById("displayName").value = name;
+    document.getElementById("bio").value = profile.bio || "";
+    document.getElementById("avatar").textContent =
+      name.charAt(0).toUpperCase();
+
+    document.getElementById("projectsCount").textContent =
+      readList("animeverse_projects").length;
+
+    document.getElementById("charactersCount").textContent =
+      readList("animeverse_characters").length;
+
+    document.getElementById("episodesCount").textContent =
+      readList("animeverse_episodes").length;
+  }
+
+  document.getElementById("profileForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const profile = {
+      displayName: document.getElementById("displayName").value.trim(),
+      bio: document.getElementById("bio").value.trim()
+    };
+
+    if (!profile.displayName) return;
+
+    localStorage.setItem(profileKey, JSON.stringify(profile));
+
+    document.getElementById("avatar").textContent =
+      profile.displayName.charAt(0).toUpperCase();
+
+    document.getElementById("message").textContent =
+      "Profil enregistré sur cet appareil.";
+  });
+
+  loadProfile();
+</script>
+
+</body>
+</html>
+```
