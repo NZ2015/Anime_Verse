@@ -1,0 +1,319 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personnages — AnimeVerse</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100e19;
+            color: white;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 5%;
+            background: #191526;
+            border-bottom: 1px solid #342b45;
+        }
+
+        .logo { font-size: 23px; font-weight: bold; }
+        .logo span { color: #a78bfa; }
+
+        main {
+            width: 92%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .intro { margin-bottom: 30px; }
+        .intro p { color: #a78bfa; margin-bottom: 12px; }
+        .intro h1 { font-size: 32px; margin-bottom: 12px; }
+        .intro .description { color: #aaa3ba; line-height: 1.6; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card, .characters-card {
+            padding: 25px;
+            background: #191526;
+            border: 1px solid #342b45;
+            border-radius: 15px;
+        }
+
+        h2 { margin-bottom: 22px; font-size: 20px; }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            background: #100e19;
+            border: 1px solid #413853;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea { min-height: 110px; resize: vertical; }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #a78bfa;
+        }
+
+        button {
+            padding: 13px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #7c3aed;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn { width: 100%; margin-top: 22px; }
+
+        .character-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .character {
+            padding: 18px;
+            border-radius: 12px;
+            background: #211b30;
+            border: 1px solid #39304d;
+        }
+
+        .avatar {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #55318c, #211b30);
+            font-size: 38px;
+        }
+
+        .character h3 { margin-bottom: 8px; }
+        .character p { color: #aaa3ba; font-size: 13px; margin-top: 7px; line-height: 1.5; }
+
+        .delete-btn {
+            background: #7f293b;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .empty {
+            color: #aaa3ba;
+            padding: 25px;
+            border: 1px dashed #514566;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        #message { color: #b69aff; margin-top: 15px; }
+
+        @media (max-width: 850px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 550px) {
+            .character-list { grid-template-columns: 1fr; }
+            .intro h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">ANIME<span>VERSE</span></a>
+    <a href="studio.html">← Retour au studio</a>
+</header>
+
+<main>
+
+    <section class="intro">
+        <p>✦ CRÉATION DES PERSONNAGES</p>
+        <h1>Donne vie à tes héros.</h1>
+        <p class="description">
+            Imagine les personnages qui feront vivre ton histoire.
+            Enregistre leurs noms, leurs rôles et leurs caractéristiques.
+        </p>
+    </section>
+
+    <section class="layout">
+
+        <div class="form-card">
+            <h2>Nouveau personnage</h2>
+
+            <form id="characterForm">
+
+                <label for="name">Nom du personnage *</label>
+                <input type="text" id="name" required maxlength="80"
+                       placeholder="Exemple : Akira">
+
+                <label for="role">Rôle *</label>
+                <select id="role" required>
+                    <option value="">Choisir un rôle</option>
+                    <option>Héros</option>
+                    <option>Antagoniste</option>
+                    <option>Personnage secondaire</option>
+                    <option>Allié</option>
+                    <option>Mentor</option>
+                </select>
+
+                <label for="age">Âge</label>
+                <input type="number" id="age" min="1" max="120"
+                       placeholder="Exemple : 17">
+
+                <label for="personality">Personnalité</label>
+                <input type="text" id="personality"
+                       placeholder="Exemple : courageux, calme...">
+
+                <label for="appearance">Apparence physique</label>
+                <textarea id="appearance"
+                          placeholder="Décris son apparence..."></textarea>
+
+                <label for="background">Histoire du personnage</label>
+                <textarea id="background"
+                          placeholder="Décris son passé et ses objectifs..."></textarea>
+
+                <button type="submit" class="submit-btn">
+                    + Ajouter le personnage
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+        </div>
+
+        <div class="characters-card">
+            <h2>Mes personnages</h2>
+            <div class="character-list" id="characterList">
+                <div class="empty">
+                    Aucun personnage enregistré.
+                    Crée ton premier personnage pour commencer !
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+const STORAGE_KEY = "animeverse_characters";
+let characters = [];
+
+try {
+    characters = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(characters)) characters = [];
+} catch (error) {
+    characters = [];
+}
+
+const list = document.getElementById("characterList");
+
+function saveCharacters() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
+}
+
+function renderCharacters() {
+    list.innerHTML = "";
+
+    if (characters.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Aucun personnage enregistré. Crée ton premier personnage !";
+        list.appendChild(empty);
+        return;
+    }
+
+    characters.forEach(character => {
+        const card = document.createElement("article");
+        card.className = "character";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = "♙";
+
+        const name = document.createElement("h3");
+        name.textContent = character.name;
+
+        const role = document.createElement("p");
+        role.textContent = "Rôle : " + character.role;
+
+        const age = document.createElement("p");
+        age.textContent = character.age ? "Âge : " + character.age : "Âge non précisé";
+
+        const personality = document.createElement("p");
+        personality.textContent = "Personnalité : " + (character.personality || "Non précisée");
+
+        const appearance = document.createElement("p");
+        appearance.textContent = character.appearance || "Apparence non précisée";
+
+        const remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.textContent = "Supprimer";
+
+        remove.addEventListener("click", () => {
+            characters = characters.filter(item => item.id !== character.id);
+            saveCharacters();
+            renderCharacters();
+        });
+
+        card.append(avatar, name, role, age, personality, appearance, remove);
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("characterForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const character = {
+        id: Date.now(),
+        name: document.getElementById("name").value.trim(),
+        role: document.getElementById("role").value,
+        age: document.getElementById("age").value,
+        personality: document.getElementById("personality").value.trim(),
+        appearance: document.getElementById("appearance").value.trim(),
+        background: document.getElementById("background").value.trim()
+    };
+
+    characters.push(character);
+    saveCharacters();
+    renderCharacters();
+
+    this.reset();
+    document.getElementById("message").textContent =
+        "Personnage enregistré avec succès !";
+});
+
+renderCharacters();
+</script>
+
+</body>
+</html>
+```
