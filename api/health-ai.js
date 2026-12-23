@@ -1,4 +1,4 @@
-```javascript
+
 // ==========================================
 // ANIMEVERSE — VÉRIFICATION DU MOTEUR IA
 // CLOUDFLARE WORKERS
@@ -42,4 +42,3 @@ export default {
     );
   }
 };
-```
