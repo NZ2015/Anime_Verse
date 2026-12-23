@@ -1,84 +1,80 @@
 
-// ==========================================
-// ANIMEVERSE — API DU MOTEUR IA
-// CLOUDFLARE WORKERS
-// ==========================================
+/* =========================================
+   ANIMEVERSE - AI ENGINE
+   Communication avec le moteur IA
+========================================= */
 
-export default {
-  async fetch(request) {
-    const headers = {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store"
+(function () {
+    "use strict";
+
+    const API_URL = "/api/generate-anime";
+
+    const AnimeAI = {
+        async generate(options = {}) {
+            const {
+                title = "",
+                genre = "Aventure",
+                style = "Anime",
+                universe = "",
+                description = "",
+                type = "story"
+            } = options;
+
+            if (!description.trim()) {
+                throw new Error(
+                    "Décris ton idée avant de lancer la génération."
+                );
+            }
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        title,
+                        genre,
+                        style,
+                        universe,
+                        description,
+                        type
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "La génération a échoué."
+                    );
+                }
+
+                return data.result;
+
+            } catch (error) {
+                console.error("Erreur AnimeVerse AI :", error);
+                throw error;
+            }
+        },
+
+        generateStory(options = {}) {
+            return this.generate({ ...options, type: "story" });
+        },
+
+        generateCharacter(options = {}) {
+            return this.generate({ ...options, type: "character" });
+        },
+
+        generateWorld(options = {}) {
+            return this.generate({ ...options, type: "world" });
+        },
+
+        generateEpisode(options = {}) {
+            return this.generate({ ...options, type: "episode" });
+        }
     };
 
-    if (request.method !== "POST") {
-      return new Response(
-        JSON.stringify({
-          success: false,
-          message: "Utilise la méthode POST."
-        }),
-        {
-          status: 405,
-          headers: {
-            ...headers,
-            "Allow": "POST"
-          }
-        }
-      );
-    }
+    window.AnimeAI = AnimeAI;
 
-    try {
-      const data = await request.json();
-
-      const description =
-        typeof data.description === "string"
-          ? data.description
-          : data.prompt;
-
-      if (
-        typeof description !== "string" ||
-        !description.trim()
-      ) {
-        return new Response(
-          JSON.stringify({
-            success: false,
-            message: "Une description est nécessaire."
-          }),
-          { status: 400, headers }
-        );
-      }
-
-      if (description.length > 5000) {
-        return new Response(
-          JSON.stringify({
-            success: false,
-            message: "La description est trop longue."
-          }),
-          { status: 400, headers }
-        );
-      }
-
-      return new Response(
-        JSON.stringify({
-          success: true,
-          generated: false,
-          result: {
-            title: data.title || "Projet sans titre",
-            type: data.type || "story",
-            message: "Ta demande a été reçue. Le fournisseur IA doit encore être connecté."
-          }
-        }),
-        { status: 200, headers }
-      );
-
-    } catch (error) {
-      return new Response(
-        JSON.stringify({
-          success: false,
-          message: "Impossible de lire la demande."
-        }),
-        { status: 400, headers }
-      );
-    }
-  }
-};
+})();
