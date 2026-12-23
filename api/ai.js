@@ -1,4 +1,4 @@
-```javascript
+
 // ==========================================
 // ANIMEVERSE — API DU MOTEUR IA
 // CLOUDFLARE WORKERS
@@ -65,8 +65,7 @@ export default {
           result: {
             title: data.title || "Projet sans titre",
             type: data.type || "story",
-            message:
-              "Ta demande a été reçue. Le fournisseur IA doit encore être connecté."
+            message: "Ta demande a été reçue. Le fournisseur IA doit encore être connecté."
           }
         }),
         { status: 200, headers }
@@ -83,4 +82,3 @@ export default {
     }
   }
 };
-```
