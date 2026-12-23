@@ -1,11 +1,11 @@
 ```javascript
 // ==========================================
 // ANIMEVERSE — API DU MOTEUR IA
-// Cloudflare Workers
+// CLOUDFLARE WORKERS
 // ==========================================
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const headers = {
       "Content-Type": "application/json",
       "Cache-Control": "no-store"
@@ -29,9 +29,16 @@ export default {
 
     try {
       const data = await request.json();
-      const prompt = data.prompt;
 
-      if (typeof prompt !== "string" || !prompt.trim()) {
+      const description =
+        typeof data.description === "string"
+          ? data.description
+          : data.prompt;
+
+      if (
+        typeof description !== "string" ||
+        !description.trim()
+      ) {
         return new Response(
           JSON.stringify({
             success: false,
@@ -41,7 +48,7 @@ export default {
         );
       }
 
-      if (prompt.length > 5000) {
+      if (description.length > 5000) {
         return new Response(
           JSON.stringify({
             success: false,
@@ -54,10 +61,13 @@ export default {
       return new Response(
         JSON.stringify({
           success: true,
-          status: "received",
-          message: "Ta demande a été reçue. Le moteur IA doit encore être connecté.",
-          prompt: prompt.trim(),
-          generated: false
+          generated: false,
+          result: {
+            title: data.title || "Projet sans titre",
+            type: data.type || "story",
+            message:
+              "Ta demande a été reçue. Le fournisseur IA doit encore être connecté."
+          }
         }),
         { status: 200, headers }
       );
