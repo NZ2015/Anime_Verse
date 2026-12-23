@@ -11,17 +11,20 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
-    // Vérification du moteur IA
+    // Vérifier le moteur IA
     if (pathname === "/api/health-ai") {
       return healthAI.fetch(request, env);
     }
 
-    // Réception des demandes destinées à l'IA
-    if (pathname === "/api/ai") {
+    // Recevoir les demandes de génération
+    if (
+      pathname === "/api/ai" ||
+      pathname === "/api/generate-anime"
+    ) {
       return aiAPI.fetch(request, env);
     }
 
-    // Les autres fichiers sont servis normalement
+    // Servir les pages et ressources du site
     return env.ASSETS.fetch(request);
   }
 };
