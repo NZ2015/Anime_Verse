@@ -1,35 +1,52 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100e19">
     <title>Créer un anime — AnimeVerse</title>
 
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: Arial, sans-serif;
             background: #100e19;
-            color: white;
+            color: #fff;
+            min-height: 100vh;
         }
 
-        a { color: inherit; text-decoration: none; }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 22px 6%;
+            padding: 20px 6%;
             background: #191526;
             border-bottom: 1px solid #342b45;
         }
 
-        .logo { font-size: 24px; font-weight: bold; }
-        .logo span { color: #a78bfa; }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
 
-        header a.back { color: #c9b9ee; }
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .back {
+            color: #c9b9ee;
+        }
 
         main {
             width: 90%;
@@ -37,10 +54,24 @@
             margin: 45px auto;
         }
 
-        .intro { margin-bottom: 30px; }
-        .intro p { color: #a78bfa; margin-bottom: 12px; }
-        .intro h1 { font-size: 34px; margin-bottom: 12px; }
-        .intro .description { color: #aaa3ba; line-height: 1.7; }
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        .intro .tag {
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .intro h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #aaa3ba;
+            line-height: 1.7;
+        }
 
         .form-card {
             padding: 32px;
@@ -52,11 +83,16 @@
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 22px;
+            gap: 20px;
         }
 
-        .field { margin-bottom: 22px; }
-        .full { grid-column: 1 / -1; }
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
 
         label {
             display: block;
@@ -80,12 +116,14 @@
         }
 
         textarea {
-            min-height: 150px;
+            min-height: 160px;
             resize: vertical;
             line-height: 1.6;
         }
 
-        select option { background: #191526; }
+        select option {
+            background: #191526;
+        }
 
         .hint {
             color: #92899f;
@@ -93,4 +131,273 @@
             margin-top: 8px;
         }
 
-        .submit-btn
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7c3aed, #a855f7);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+
+        .submit-btn:hover {
+            opacity: .88;
+        }
+
+        .submit-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .result-card {
+            display: none;
+            margin-top: 28px;
+            padding: 28px;
+            background: #191526;
+            border: 1px solid #6d4bb5;
+            border-radius: 16px;
+        }
+
+        .result-card h2 {
+            color: #c4b5fd;
+            margin-bottom: 16px;
+        }
+
+        #resultContent {
+            color: #e5e0ef;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            margin-top: 18px;
+            color: #c4b5fd;
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #fca5a5;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #827990;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .intro h1 {
+                font-size: 29px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Anime<span>Verse</span></a>
+    <a href="index.html" class="back">← Accueil</a>
+</header>
+
+<main>
+    <section class="intro">
+        <p class="tag">ESPACE CRÉATIF IA</p>
+        <h1>Crée ton propre anime</h1>
+        <p class="description">
+            Imagine ton univers, tes personnages et ton histoire.
+            Décris ton idée et laisse AnimeVerse AI t'aider à la développer.
+        </p>
+    </section>
+
+    <section class="form-card">
+        <form id="animeForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="animeTitle">Nom de l'anime</label>
+                    <input
+                        type="text"
+                        id="animeTitle"
+                        placeholder="Exemple : Le Royaume des ombres"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="animeGenre">Genre</label>
+                    <select id="animeGenre">
+                        <option value="Aventure">Aventure</option>
+                        <option value="Action">Action</option>
+                        <option value="Fantastique">Fantastique</option>
+                        <option value="Science-fiction">Science-fiction</option>
+                        <option value="Comédie">Comédie</option>
+                        <option value="Mystère">Mystère</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Drame">Drame</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="animeStyle">Style graphique</label>
+                    <select id="animeStyle">
+                        <option value="Anime japonais">Anime japonais</option>
+                        <option value="Anime moderne">Anime moderne</option>
+                        <option value="Manga classique">Manga classique</option>
+                        <option value="Anime cinématographique">Cinématographique</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="animeUniverse">Univers</label>
+                    <input
+                        type="text"
+                        id="animeUniverse"
+                        placeholder="Exemple : Monde futuriste"
+                    >
+                </div>
+
+                <div class="field full">
+                    <label for="animeDescription">Décris ton idée</label>
+                    <textarea
+                        id="animeDescription"
+                        placeholder="Présente l'histoire, le héros, ses objectifs, les personnages importants et les événements de ton anime..."
+                        required
+                    ></textarea>
+                    <p class="hint">
+                        Plus ta description est précise, plus le résultat pourra être pertinent.
+                    </p>
+                </div>
+
+                <div class="field full">
+                    <label for="generationType">Que veux-tu générer ?</label>
+                    <select id="generationType">
+                        <option value="story">Une histoire</option>
+                        <option value="character">Un personnage</option>
+                        <option value="world">Un univers</option>
+                        <option value="episode">Un épisode</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn" id="generateButton">
+                ✨ Générer avec AnimeVerse AI
+            </button>
+
+            <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
+
+        </form>
+    </section>
+
+    <section class="result-card" id="resultCard">
+        <h2>Résultat de la génération</h2>
+        <div id="resultContent"></div>
+    </section>
+</main>
+
+<footer>
+    © <span id="currentYear"></span> AnimeVerse — Imagine, crée et partage.
+</footer>
+
+<script src="js/ai.js"></script>
+
+<script>
+    const form = document.getElementById("animeForm");
+    const button = document.getElementById("generateButton");
+    const statusMessage = document.getElementById("statusMessage");
+    const resultCard = document.getElementById("resultCard");
+    const resultContent = document.getElementById("resultContent");
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const description =
+            document.getElementById("animeDescription").value.trim();
+
+        if (!description) {
+            statusMessage.textContent = "Décris ton idée avant de continuer.";
+            statusMessage.className = "status error";
+            return;
+        }
+
+        if (!window.AnimeAI) {
+            statusMessage.textContent =
+                "Le moteur IA n'est pas chargé. Vérifie le fichier js/ai.js.";
+            statusMessage.className = "status error";
+            return;
+        }
+
+        const options = {
+            title: document.getElementById("animeTitle").value.trim(),
+            genre: document.getElementById("animeGenre").value,
+            style: document.getElementById("animeStyle").value,
+            universe: document.getElementById("animeUniverse").value.trim(),
+            description: description
+        };
+
+        const type = document.getElementById("generationType").value;
+
+        button.disabled = true;
+        button.textContent = "Génération en cours...";
+        statusMessage.textContent =
+            "AnimeVerse AI prépare ton contenu. Cela peut prendre un moment.";
+        statusMessage.className = "status";
+        resultCard.style.display = "none";
+        resultContent.textContent = "";
+
+        try {
+            const result = await window.AnimeAI.generate({
+                ...options,
+                type: type
+            });
+
+            resultContent.textContent =
+                typeof result === "string"
+                    ? result
+                    : JSON.stringify(result, null, 2);
+
+            resultCard.style.display = "block";
+            statusMessage.textContent = "Génération terminée.";
+            statusMessage.className = "status";
+
+        } catch (error) {
+            statusMessage.textContent =
+                error.message || "Une erreur est survenue pendant la génération.";
+            statusMessage.className = "status error";
+        } finally {
+            button.disabled = false;
+            button.textContent = "✨ Générer avec AnimeVerse AI";
+        }
+    });
+</script>
+
+</body>
+</html>
+```
