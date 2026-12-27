@@ -1,4 +1,4 @@
-```javascript
+
 /* =========================================
    ANIMEVERSE - AI ENGINE
    Communication avec le moteur IA
@@ -7,11 +7,10 @@
 (function () {
     "use strict";
 
-    const API_URL = "/api/generate-anime";
+    const API_URL = "/api/ai";
 
     const AnimeAI = {
 
-        // Envoyer une demande au moteur IA
         async generate(options = {}) {
             const {
                 title = "",
@@ -22,7 +21,10 @@
                 type = "story"
             } = options;
 
-            if (!description.trim()) {
+            if (
+                typeof description !== "string" ||
+                !description.trim()
+            ) {
                 throw new Error(
                     "Décris ton idée avant de lancer la génération."
                 );
@@ -60,36 +62,20 @@
             }
         },
 
-        // Générer une histoire
         generateStory(options = {}) {
-            return this.generate({
-                ...options,
-                type: "story"
-            });
+            return this.generate({ ...options, type: "story" });
         },
 
-        // Générer un personnage
         generateCharacter(options = {}) {
-            return this.generate({
-                ...options,
-                type: "character"
-            });
+            return this.generate({ ...options, type: "character" });
         },
 
-        // Générer un univers
         generateWorld(options = {}) {
-            return this.generate({
-                ...options,
-                type: "world"
-            });
+            return this.generate({ ...options, type: "world" });
         },
 
-        // Générer un épisode
         generateEpisode(options = {}) {
-            return this.generate({
-                ...options,
-                type: "episode"
-            });
+            return this.generate({ ...options, type: "episode" });
         }
     };
 
