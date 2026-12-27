@@ -1,12 +1,11 @@
-:::writing{variant="document" id="62147"}
-```javascript
+
 /* =====================================
    ANIMEVERSE - SCRIPT PRINCIPAL
 ===================================== */
 
 "use strict";
 
-// Récupération des données locales
+// Gestion des données locales
 const AnimeVerse = {
 
   getData(key, fallback = []) {
@@ -42,7 +41,7 @@ const AnimeVerse = {
   }
 };
 
-// Notification
+// Notifications
 function showNotification(message, type = "success") {
   let notification = document.getElementById("animeverse-notification");
 
@@ -92,7 +91,7 @@ function confirmDelete(message = "Confirmer cette suppression ?") {
   return window.confirm(message);
 }
 
-// Génération d'identifiant
+// Création d'identifiant
 function generateId() {
   if (window.crypto && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -102,9 +101,9 @@ function generateId() {
     Math.random().toString(36).slice(2);
 }
 
-// Recherche dans une liste
+// Recherche
 function searchItems(items, query, fields = ["title", "name"]) {
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = String(query || "").trim().toLowerCase();
 
   if (!normalizedQuery) return items;
 
@@ -132,7 +131,7 @@ function formatDate(date) {
   });
 }
 
-// Mise à jour des statistiques
+// Statistiques
 function updateAnimeVerseStats() {
   const projects = AnimeVerse.getProjects();
   const characters = AnimeVerse.getCharacters();
@@ -142,7 +141,9 @@ function updateAnimeVerseStats() {
     projects: projects.length,
     characters: characters.length,
     episodes: episodes.length,
-    published: projects.filter(project => project.published === true).length
+    published: projects.filter(
+      project => project.published === true
+    ).length
   };
 
   Object.entries(stats).forEach(([key, value]) => {
@@ -156,22 +157,19 @@ function updateAnimeVerseStats() {
   return stats;
 }
 
-// Initialisation générale
+// Initialisation
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Année automatique dans le pied de page
   const year = document.getElementById("currentYear");
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  // Boutons de menu
   document.querySelectorAll("[data-menu-toggle]").forEach(button => {
     button.addEventListener("click", toggleMenu);
   });
 
-  // Liens de navigation actifs
   const currentPage = location.pathname.split("/").pop();
 
   document.querySelectorAll("nav a, .sidebar a").forEach(link => {
@@ -183,7 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   updateAnimeVerseStats();
-
 });
 
 // Fonctions accessibles aux autres fichiers
@@ -195,5 +192,3 @@ window.generateId = generateId;
 window.searchItems = searchItems;
 window.formatDate = formatDate;
 window.updateAnimeVerseStats = updateAnimeVerseStats;
-```
-:::
