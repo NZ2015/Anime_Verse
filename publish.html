@@ -4,108 +4,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Publication | AnimeVerse</title>
+  <meta name="theme-color" content="#100e19">
+  <title>Publier un anime — AnimeVerse</title>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: #0b0b16;
+      background: #100e19;
       color: #f5f3ff;
       font-family: Arial, sans-serif;
       min-height: 100vh;
     }
+
+    a { color: inherit; text-decoration: none; }
+
     header {
-      padding: 22px 6%;
-      background: #121225;
-      border-bottom: 1px solid #292444;
+      padding: 20px 6%;
+      background: #191526;
+      border-bottom: 1px solid #342b45;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 15px;
     }
-    .logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
-    nav { display: flex; gap: 15px; flex-wrap: wrap; }
-    nav a { color: #c4b5fd; text-decoration: none; font-size: 14px; }
+
+    .logo { font-size: 25px; font-weight: bold; }
+    .logo span { color: #a78bfa; }
+
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: #c4b5fd; font-size: 14px; }
     nav a:hover { color: white; }
-    main { max-width: 950px; margin: 35px auto; padding: 0 20px; }
-    h1 { font-size: 32px; margin-bottom: 10px; }
-    .intro { color: #aaa6c5; line-height: 1.6; margin-bottom: 25px; }
+
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .intro { margin-bottom: 28px; }
+    .intro .tag { color: #a78bfa; margin-bottom: 12px; }
+    h1 { font-size: 34px; margin-bottom: 12px; }
+    .intro p:last-child { color: #aaa6c5; line-height: 1.7; }
+
     .panel {
-      background: #151528;
-      border: 1px solid #30294d;
+      background: #191526;
+      border: 1px solid #342b45;
       border-radius: 16px;
-      padding: 25px;
+      padding: 26px;
       margin-bottom: 22px;
     }
+
     h2 { color: #c4b5fd; margin-bottom: 18px; font-size: 21px; }
-    label { display: block; margin: 16px 0 8px; color: #ddd6fe; font-size: 14px; }
-    input, select, textarea {
+
+    label {
+      display: block;
+      margin: 16px 0 9px;
+      color: #ddd6fe;
+      font-size: 14px;
+    }
+
+    input, select {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border-radius: 9px;
-      border: 1px solid #393354;
-      background: #0d0d1b;
+      border: 1px solid #413853;
+      background: #100e19;
       color: white;
       font-size: 14px;
     }
-    textarea { min-height: 100px; resize: vertical; }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+
     button {
       border: 0;
       border-radius: 9px;
-      padding: 13px 18px;
+      padding: 14px 19px;
       background: linear-gradient(90deg, #7c3aed, #a855f7);
       color: white;
       font-weight: bold;
       cursor: pointer;
       margin-top: 18px;
     }
-    button:hover { opacity: .9; }
-    .secondary { background: #302052; }
+
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
     .preview {
-      background: #101020;
-      border: 1px solid #332b50;
-      padding: 18px;
+      background: #100e19;
+      border: 1px solid #413853;
+      padding: 20px;
       border-radius: 12px;
-      margin-top: 15px;
+      margin-top: 18px;
     }
-    .preview h3 { color: #c4b5fd; margin-bottom: 9px; }
-    .preview p { color: #aaa6c5; line-height: 1.6; margin-bottom: 6px; }
-    .status { margin-top: 14px; color: #a7f3d0; line-height: 1.5; }
+
+    .preview h3 { color: #c4b5fd; margin-bottom: 10px; }
+    .preview p { color: #aaa6c5; line-height: 1.7; margin: 7px 0; }
+
+    .status { margin-top: 15px; line-height: 1.6; color: #a7f3d0; }
+    .error { color: #fca5a5; }
     .empty { color: #9993b5; line-height: 1.6; }
+
+    .published-item {
+      border-bottom: 1px solid #342b45;
+      padding: 16px 0;
+    }
+
+    .published-item:last-child { border-bottom: 0; }
+    .published-item h3 { color: #c4b5fd; margin-bottom: 8px; }
+    .published-item p { color: #aaa6c5; font-size: 13px; margin-bottom: 8px; }
+
+    .published-item a {
+      color: #c4b5fd;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      color: #827990;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 27px; }
+      .panel { padding: 20px; }
+    }
   </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">AnimeVerse</div>
+  <a href="index.html" class="logo">Anime<span>Verse</span></a>
+
   <nav>
-    <a href="dashboard.html">Dashboard</a>
+    <a href="index.html">Accueil</a>
     <a href="catalogue.html">Catalogue</a>
-    <a href="studio.html">Studio</a>
-    <a href="preview.html">Aperçu</a>
+    <a href="create.html">Créer</a>
   </nav>
 </header>
 
 <main>
-  <h1>Publier un anime</h1>
-  <p class="intro">
-    Prépare ton anime pour le rendre visible dans le catalogue.
-    Vérifie les informations avant de confirmer la publication.
-  </p>
+  <section class="intro">
+    <p class="tag">ESPACE DE PUBLICATION</p>
+    <h1>Publier un anime</h1>
+    <p>
+      Sélectionne une création, vérifie ses informations et choisis
+      si tu souhaites la rendre visible dans le catalogue.
+    </p>
+  </section>
 
   <section class="panel">
-    <h2>Sélectionner un projet</h2>
+    <h2>1. Choisir un projet</h2>
 
     <label for="project">Mon anime</label>
     <select id="project">
-      <option value="">Choisir un projet</option>
+      <option value="">Chargement des projets...</option>
     </select>
 
     <div id="preview" class="preview" hidden>
       <h3 id="animeTitle"></h3>
       <p id="animeGenre"></p>
       <p id="animeDescription"></p>
-      <p id="animeEpisodes"></p>
+      <p id="animeDate"></p>
     </div>
 
     <p id="emptyMessage" class="empty">
@@ -114,7 +179,7 @@
   </section>
 
   <section class="panel">
-    <h2>Informations de publication</h2>
+    <h2>2. Paramètres de publication</h2>
 
     <form id="publishForm">
       <label for="visibility">Visibilité</label>
@@ -123,149 +188,211 @@
         <option value="private">Privé — non affiché dans le catalogue</option>
       </select>
 
-      <label for="confirmation">
-        <input id="confirmation" type="checkbox" required style="width:auto;">
-        Je confirme que j'ai le droit de publier ce contenu.
+      <label>
+        <input id="confirmation" type="checkbox" required>
+        Je confirme que je possède les droits nécessaires pour publier ce contenu.
       </label>
 
-      <button type="submit">Confirmer la publication</button>
-      <p id="status" class="status" role="status"></p>
+      <button type="submit" id="publishButton">
+        Confirmer la publication
+      </button>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
     </form>
   </section>
 
   <section class="panel">
-    <h2>Mes publications</h2>
+    <h2>3. Mes publications</h2>
     <div id="publishedList"></div>
   </section>
 </main>
 
+<footer>
+  © <span id="currentYear"></span> AnimeVerse — Crée et partage.
+</footer>
+
 <script>
-  const PROJECTS_KEY = "animeverse_projects";
+"use strict";
 
-  function readProjects() {
-    try {
-      const value = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch {
-      return [];
-    }
+const STORAGE_KEY = "animeverse_projects";
+
+const projectSelect = document.getElementById("project");
+const preview = document.getElementById("preview");
+const emptyMessage = document.getElementById("emptyMessage");
+const statusMessage = document.getElementById("status");
+const publishButton = document.getElementById("publishButton");
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+function readProjects() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Erreur de lecture des projets :", error);
+    return [];
+  }
+}
+
+function saveProjects(projects) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    return true;
+  } catch (error) {
+    console.error("Erreur d'enregistrement :", error);
+    return false;
+  }
+}
+
+function getProjectDescription(project) {
+  return project.story ||
+    project.description ||
+    project.result ||
+    "Aucune description disponible.";
+}
+
+function loadProjects() {
+  const projects = readProjects();
+
+  projectSelect.replaceChildren();
+
+  const firstOption = document.createElement("option");
+  firstOption.value = "";
+  firstOption.textContent = "Choisir un projet";
+  projectSelect.appendChild(firstOption);
+
+  projects.forEach(project => {
+    const option = document.createElement("option");
+    option.value = String(project.id || "");
+    option.textContent = project.title || "Anime sans titre";
+    projectSelect.appendChild(option);
+  });
+
+  if (projects.length === 0) {
+    emptyMessage.textContent =
+      "Aucun projet enregistré. Commence par créer un anime.";
   }
 
-  function saveProjects(projects) {
-    localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+  displayPublished();
+}
+
+function showProject() {
+  const id = projectSelect.value;
+  const project = readProjects().find(
+    item => String(item.id) === id
+  );
+
+  if (!project) {
+    preview.hidden = true;
+    emptyMessage.hidden = false;
+    return;
   }
 
-  function loadProjects() {
-    const select = document.getElementById("project");
-    const projects = readProjects();
+  preview.hidden = false;
+  emptyMessage.hidden = true;
 
-    projects.forEach(project => {
-      const option = document.createElement("option");
-      option.value = project.id;
-      option.textContent = project.title || "Anime sans titre";
-      select.appendChild(option);
-    });
+  document.getElementById("animeTitle").textContent =
+    project.title || "Anime sans titre";
 
-    displayPublished();
+  document.getElementById("animeGenre").textContent =
+    "Genre : " + (project.genre || "Non défini");
+
+  document.getElementById("animeDescription").textContent =
+    "Résumé : " + getProjectDescription(project);
+
+  document.getElementById("animeDate").textContent =
+    project.published
+      ? "Statut : déjà publié"
+      : "Statut : non publié";
+}
+
+function displayPublished() {
+  const container = document.getElementById("publishedList");
+  const projects = readProjects();
+  const published = projects.filter(project => project.published === true);
+
+  container.replaceChildren();
+
+  if (published.length === 0) {
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = "Aucun anime publié pour le moment.";
+    container.appendChild(message);
+    return;
   }
 
-  function showProject() {
-    const id = document.getElementById("project").value;
-    const project = readProjects().find(item => item.id === id);
-    const preview = document.getElementById("preview");
-    const empty = document.getElementById("emptyMessage");
+  published.forEach(project => {
+    const item = document.createElement("div");
+    item.className = "published-item";
 
-    if (!project) {
-      preview.hidden = true;
-      empty.hidden = false;
-      return;
-    }
+    const title = document.createElement("h3");
+    title.textContent = project.title || "Anime sans titre";
 
-    preview.hidden = false;
-    empty.hidden = true;
-
-    document.getElementById("animeTitle").textContent =
-      project.title || "Anime sans titre";
-
-    document.getElementById("animeGenre").textContent =
-      "Genre : " + (project.genre || "Non défini");
-
-    document.getElementById("animeDescription").textContent =
-      "Résumé : " + (project.story || "Aucun résumé.");
-
-    document.getElementById("animeEpisodes").textContent =
-      "Épisodes prévus : " + (project.episodes || "Non défini");
-  }
-
-  function displayPublished() {
-    const container = document.getElementById("publishedList");
-    const projects = readProjects();
-    const published = projects.filter(project => project.published === true);
-
-    container.replaceChildren();
-
-    if (published.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "Aucun anime publié pour le moment.";
-      container.appendChild(empty);
-      return;
-    }
-
-    published.forEach(project => {
-      const item = document.createElement("div");
-      item.className = "preview";
-
-      const title = document.createElement("h3");
-      title.textContent = project.title || "Anime sans titre";
-
-      const visibility = document.createElement("p");
-      visibility.textContent = project.visibility === "public"
+    const visibility = document.createElement("p");
+    visibility.textContent =
+      project.visibility === "public"
         ? "Visibilité : public"
         : "Visibilité : privé";
 
-      const link = document.createElement("a");
-      link.href = "anime.html?id=" + encodeURIComponent(project.id);
-      link.textContent = "Voir la fiche de l'anime";
-      link.style.color = "#c4b5fd";
+    const link = document.createElement("a");
+    link.href = "anime.html?id=" + encodeURIComponent(project.id);
+    link.textContent = "Voir la fiche de l'anime";
 
-      item.append(title, visibility, link);
-      container.appendChild(item);
-    });
+    item.append(title, visibility, link);
+    container.appendChild(item);
+  });
+}
+
+projectSelect.addEventListener("change", showProject);
+
+document.getElementById("publishForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const id = projectSelect.value;
+  const projects = readProjects();
+
+  const index = projects.findIndex(
+    project => String(project.id) === id
+  );
+
+  if (index === -1) {
+    statusMessage.textContent = "Sélectionne d'abord un projet valide.";
+    statusMessage.className = "status error";
+    return;
   }
 
-  document.getElementById("project").addEventListener("change", showProject);
+  if (!document.getElementById("confirmation").checked) {
+    statusMessage.textContent = "Confirme les droits de publication.";
+    statusMessage.className = "status error";
+    return;
+  }
 
-  document.getElementById("publishForm").addEventListener("submit", event => {
-    event.preventDefault();
+  const visibility = document.getElementById("visibility").value;
 
-    const id = document.getElementById("project").value;
-    const projects = readProjects();
-    const index = projects.findIndex(project => project.id === id);
+  projects[index].published = visibility === "public";
+  projects[index].visibility = visibility;
+  projects[index].publishedAt = new Date().toISOString();
 
-    if (index === -1) {
-      document.getElementById("status").textContent =
-        "Sélectionne d'abord un projet valide.";
-      return;
-    }
+  if (!saveProjects(projects)) {
+    statusMessage.textContent =
+      "Impossible d'enregistrer la publication dans ce navigateur.";
+    statusMessage.className = "status error";
+    return;
+  }
 
-    const visibility = document.getElementById("visibility").value;
+  statusMessage.textContent =
+    visibility === "public"
+      ? "Publication enregistrée. L'anime apparaîtra dans le catalogue de ce navigateur."
+      : "Projet enregistré comme privé.";
 
-    projects[index].published = visibility === "public";
-    projects[index].visibility = visibility;
-    projects[index].publishedAt = new Date().toISOString();
+  statusMessage.className = "status";
 
-    saveProjects(projects);
+  showProject();
+  displayPublished();
+});
 
-    document.getElementById("status").textContent =
-      visibility === "public"
-        ? "Anime publié dans le catalogue de ce navigateur."
-        : "Anime enregistré comme privé.";
-
-    displayPublished();
-  });
-
-  loadProjects();
+loadProjects();
 </script>
 
 </body>
