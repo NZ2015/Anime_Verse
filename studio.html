@@ -1,106 +1,323 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio créatif — AnimeVerse</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio créatif | AnimeVerse</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #100e19;
+      color: #fff;
+      min-height: 100vh;
+    }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #100e19;
-            color: white;
-        }
+    a { color: inherit; text-decoration: none; }
 
-        a { color: inherit; text-decoration: none; }
+    header {
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      background: #191526;
+      border-bottom: 1px solid #342b45;
+    }
 
-        header {
-            height: 75px;
-            padding: 0 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #191526;
-            border-bottom: 1px solid #342b45;
-        }
+    .logo { font-size: 24px; font-weight: bold; }
+    .logo span { color: #a78bfa; }
 
-        .logo { font-size: 23px; font-weight: bold; }
-        .logo span { color: #a78bfa; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: #c9c3d6; font-size: 14px; }
+    nav a:hover { color: white; }
 
-        .header-links { display: flex; gap: 20px; color: #c9c3d6; }
+    main {
+      width: 92%;
+      max-width: 1200px;
+      margin: 35px auto;
+    }
 
-        main {
-            width: 92%;
-            max-width: 1250px;
-            margin: 35px auto;
-        }
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
 
-        .heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
+    .heading p { color: #a78bfa; margin-bottom: 9px; }
+    .heading h1 { font-size: 30px; }
 
-        .heading p { color: #a78bfa; margin-bottom: 10px; }
-        .heading h1 { font-size: 30px; }
+    .status {
+      background: #263b32;
+      color: #9ce5b5;
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
 
-        .status {
-            padding: 9px 14px;
-            border-radius: 20px;
-            background: #263b32;
-            color: #9ce5b5;
-            font-size: 13px;
-        }
+    .project-info {
+      padding: 28px;
+      background: linear-gradient(110deg, #39206a, #201638);
+      border: 1px solid #49336d;
+      border-radius: 17px;
+      margin-bottom: 25px;
+    }
 
-        .project-info {
-            padding: 28px;
-            background: linear-gradient(110deg, #39206a, #201638);
-            border-radius: 17px;
-            margin-bottom: 28px;
-        }
+    .project-info h2 { margin-bottom: 12px; }
+    .project-info p { color: #d3c4f7; line-height: 1.7; }
 
-        .project-info h2 { margin-bottom: 12px; }
-        .project-info p { color: #d3c4f7; line-height: 1.7; }
+    .workspace {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 22px;
+    }
 
-        .workspace {
-            display: grid;
-            grid-template-columns: 260px 1fr;
-            gap: 22px;
-        }
+    .panel, .editor {
+      background: #191526;
+      border: 1px solid #342b45;
+      border-radius: 15px;
+      padding: 23px;
+    }
 
-        .panel, .editor {
-            background: #191526;
-            border: 1px solid #342b45;
-            border-radius: 15px;
-            padding: 23px;
-        }
+    .panel h3 { margin-bottom: 17px; }
 
-        .panel h3 { margin-bottom: 20px; }
+    .panel a {
+      display: block;
+      padding: 14px;
+      margin-bottom: 8px;
+      border-radius: 9px;
+      color: #c9c3d6;
+      background: #211b30;
+    }
 
-        .panel a {
-            display: block;
-            padding: 14px;
-            margin-bottom: 8px;
-            border-radius: 9px;
-            color: #c9c3d6;
-        }
+    .panel a:hover {
+      background: #39265c;
+      color: white;
+    }
 
-        .panel a:hover {
-            background: #30234a;
-            color: white;
-        }
+    .editor h2 { margin-bottom: 10px; }
 
-        .editor h2 { margin-bottom: 10px; }
+    .editor-description {
+      color: #aaa3ba;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
 
-        .editor-description {
-            color: #aaa3ba;
-            margin-bottom: 25px;
-            line-height: 1.6;
-        }
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
 
-        .editor
+    .tool {
+      display: block;
+      padding: 20px;
+      background: #211b30;
+      border: 1px solid #392b57;
+      border-radius: 12px;
+      transition: .2s;
+    }
+
+    .tool:hover {
+      border-color: #a78bfa;
+      transform: translateY(-2px);
+    }
+
+    .tool .emoji { font-size: 27px; margin-bottom: 12px; }
+    .tool h3 { margin-bottom: 8px; color: #ddd6fe; }
+    .tool p { color: #aaa3ba; font-size: 13px; line-height: 1.6; }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 17px;
+      border-radius: 9px;
+      background: #7c3aed;
+      color: white;
+      font-weight: bold;
+    }
+
+    .button.secondary { background: #302744; }
+
+    .empty {
+      color: #c9c3d6;
+      background: #211b30;
+      padding: 22px;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 750px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tools { grid-template-columns: 1fr; }
+      .heading h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Anime<span>Verse</span></div>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="library.html">Bibliothèque</a>
+    <a href="catalogue.html">Catalogue</a>
+  </nav>
+</header>
+
+<main>
+  <section class="heading">
+    <div>
+      <p>ESPACE CRÉATIF</p>
+      <h1>Studio AnimeVerse</h1>
+    </div>
+    <span class="status">Studio disponible</span>
+  </section>
+
+  <section class="project-info">
+    <h2 id="projectTitle">Mon projet AnimeVerse</h2>
+    <p id="projectDescription">
+      Sélectionne un projet pour commencer à travailler.
+    </p>
+  </section>
+
+  <section class="workspace">
+    <aside class="panel">
+      <h3>Navigation créative</h3>
+      <a href="create.html">✨ Créer un anime</a>
+      <a href="stories.html">📖 Mes histoires</a>
+      <a href="characters.html">👤 Personnages</a>
+      <a href="worlds.html">🌍 Univers</a>
+      <a href="episodes.html">🎬 Épisodes</a>
+      <a href="preview.html" id="previewLink">👁 Aperçu</a>
+      <a href="publish.html" id="publishLink">🚀 Publication</a>
+    </aside>
+
+    <section class="editor">
+      <h2>Ton espace de création</h2>
+      <p class="editor-description">
+        Construis ton univers, imagine tes personnages et développe
+        tes histoires avec les outils AnimeVerse.
+      </p>
+
+      <div class="tools">
+        <a class="tool" href="create.html">
+          <div class="emoji">✨</div>
+          <h3>Créer un anime</h3>
+          <p>Commence un nouveau projet et définis ses caractéristiques.</p>
+        </a>
+
+        <a class="tool" href="characters.html">
+          <div class="emoji">👤</div>
+          <h3>Personnages</h3>
+          <p>Imagine les héros, leurs personnalités et leurs rôles.</p>
+        </a>
+
+        <a class="tool" href="worlds.html">
+          <div class="emoji">🌍</div>
+          <h3>Univers</h3>
+          <p>Construis les lieux et les mondes de ton anime.</p>
+        </a>
+
+        <a class="tool" href="stories.html">
+          <div class="emoji">📖</div>
+          <h3>Histoires</h3>
+          <p>Développe les intrigues et les aventures.</p>
+        </a>
+
+        <a class="tool" href="episodes.html">
+          <div class="emoji">🎬</div>
+          <h3>Épisodes</h3>
+          <p>Organise les épisodes de ton anime.</p>
+        </a>
+
+        <a class="tool" href="preview.html" id="previewCard">
+          <div class="emoji">👁</div>
+          <h3>Aperçu du projet</h3>
+          <p>Consulte les éléments enregistrés dans ton projet.</p>
+        </a>
+      </div>
+
+      <div class="actions">
+        <a href="library.html" class="button secondary">Ma bibliothèque</a>
+        <a href="publish.html" class="button" id="publishButton">Préparer la publication</a>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script>
+  function readStorage(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function loadStudio() {
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get("id");
+
+    const projects = readStorage("animeverse_projects");
+
+    const project = projectId
+      ? projects.find(item => String(item.id) === String(projectId))
+      : projects[0];
+
+    const title = document.getElementById("projectTitle");
+    const description = document.getElementById("projectDescription");
+
+    if (!project) {
+      title.textContent = "Aucun projet sélectionné";
+      description.textContent =
+        "Crée un anime ou ouvre un projet depuis ta bibliothèque pour commencer.";
+
+      document.querySelectorAll(
+        "#previewLink, #publishLink, #previewCard, #publishButton"
+      ).forEach(link => {
+        link.style.opacity = "0.5";
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          alert("Ouvre ou crée d'abord un projet.");
+        });
+      });
+
+      return;
+    }
+
+    title.textContent = project.title || "Anime sans titre";
+
+    description.textContent =
+      project.story ||
+      project.description ||
+      "Ton projet est prêt à être développé.";
+
+    const query = "?id=" + encodeURIComponent(project.id);
+
+    document.getElementById("previewLink").href = "preview.html" + query;
+    document.getElementById("previewCard").href = "preview.html" + query;
+    document.getElementById("publishLink").href = "publish.html" + query;
+    document.getElementById("publishButton").href = "publish.html" + query;
+  }
+
+  loadStudio();
+</script>
+
+</body>
+</html>
+```
